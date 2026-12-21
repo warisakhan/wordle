@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 
 type Status = "correct" | "present" | "absent" | "empty";
 
-const WORDS = ["larp", "beef", "aura", "goat", "fire", "slay", "bffr", "frfr", "lore", "rizz", "mogs"];
+const WORDS = ["larp", "beef", "aura", "goat", "fire", "slay", "bffr", "frfr", "lore", "rizz", "mogs", "chud", "troll", "bruh", "huss"];
 const WIN_MESSAGES = [
   "+1000 aura",
   "bow bow bow",
