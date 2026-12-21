@@ -1,75 +1,47 @@
-# React + TypeScript + Vite
+# warisa's wordle 💜
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A four-letter twist on Wordle, built with React and TypeScript, and themed in lavender and pink.
 
-Currently, two official plugins are available:
+**Play it here:** [warisas-wordle.vercel.app](https://warisas-wordle.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Four-letter words, six guesses**
+- **Custom color scheme:** lavender for the right spot, pink for the wrong spot, lilac grey for not in the word
+- **Accurate duplicate-letter scoring:** each letter in the answer only counts once, just like the real game
+- **Tile flip animations** that reveal one letter at a time
+- **On-screen keyboard** that tracks which letters you've already tried
+- **Random win/lose messages** (you might lose some aura)
+- **Unlimited play** with a new random word every round
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- Vite
+- CSS (flexbox and keyframe animations)
+- Deployed on Vercel
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## How the scoring works
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Guesses are scored in two passes:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. **Exact matches:** letters in the right spot are marked first, and those letters are "used up"
+2. **Wrong spot:** remaining letters are only marked if that letter is still available in the answer
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+So if the answer has one R and you guess two, only one of them gets credit.
 
+## Run it locally
+
+```bash
+git clone https://github.com/warisakhan/wordle.git
+cd wordle
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Then open `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Why I built it
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+This was my first React project. I wanted to actually understand React instead of just copying code, so I built Wordle from scratch to learn components, props, state, `useEffect`, and how to structure a small app.
