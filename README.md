@@ -1,6 +1,6 @@
 # warisa's wordle 💜
 
-A four-letter twist on Wordle, built with React and TypeScript, and themed in lavender and pink.
+A four-letter twist on Wordle, built with React and TypeScript
 
 **Play it here:** [warisas-wordle.vercel.app](https://warisas-wordle.vercel.app)
 
@@ -26,8 +26,8 @@ A four-letter twist on Wordle, built with React and TypeScript, and themed in la
 
 Guesses are scored in two passes:
 
-1. **Exact matches:** letters in the right spot are marked first, and those letters are "used up"
-2. **Wrong spot:** remaining letters are only marked if that letter is still available in the answer
+1. Exact matches: letters in the right spot are marked first, and those letters are "used up"
+2. Wrong spot: remaining letters are only marked if that letter is still available in the answer
 
 So if the answer has one R and you guess two, only one of them gets credit.
 
